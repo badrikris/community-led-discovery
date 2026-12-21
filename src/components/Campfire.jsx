@@ -7,6 +7,9 @@ import { DiscoveryCard } from "./Card.jsx";
 import { go, useStore } from "../store.jsx";
 import { health, submitCard } from "../api.js";
 
+// A static preview build (VITE_PREVIEW=1) has no server, so contributing is switched off.
+const PREVIEW = import.meta.env.VITE_PREVIEW === "1";
+
 export function CampfireScene({ className = "", night = true }) {
   return (
     <div className={`campfire-scene ${className}`} aria-hidden="true">
@@ -109,7 +112,7 @@ function SubmitForm({ card, onDone }) {
       )}
       <p className="small muted">Topics help shape the meetup’s discussions. Contributing is entirely optional and not a condition of registration. Organisers see what you share here; other attendees won’t see your name or email.</p>
       {status === "error" && <p className="notice notice--error" role="alert">{error}</p>}
-      <button className="btn btn--primary" disabled={!ready || status === "sending"}>
+      <button className="btn btn--primary" disabled={PREVIEW || !ready || status === "sending"}>
         {status === "sending" ? "Placing it by the fire…" : status === "error" ? "Try again" : "Contribute this topic"}
       </button>
     </form>
@@ -142,7 +145,8 @@ export default function Campfire() {
         </Bubble>
       </header>
       <div className="campfire__body">
-        {storageDown && <p className="notice notice--error" role="alert">The campfire’s logbook can’t be reached right now, so topics can’t be contributed at the moment. Your cards are safe in your notebook on this device; please try again a little later.</p>}
+        {PREVIEW && <p className="notice" role="note">This is a preview of Product Safari. Contributing topics is switched off here, so nothing you write leaves this device. On the meetup’s own site, this is where your card would go to the organisers.</p>}
+        {storageDown && !PREVIEW && <p className="notice notice--error" role="alert">The campfire’s logbook can’t be reached right now, so topics can’t be contributed at the moment. Your cards are safe in your notebook on this device; please try again a little later.</p>}
         {!state.cards.length && (
           <section className="clearing__section">
             <p>You haven’t made a discovery card yet. You’re very welcome by the fire anyway.</p>

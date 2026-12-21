@@ -53,6 +53,16 @@ Run the tests:
 npm test
 ```
 
+### A static preview (optional)
+
+To share a click-through preview without a server, build with relative paths and preview mode:
+
+```bash
+VITE_PREVIEW=1 npx vite build --base ./ --outDir dist/preview
+```
+
+Host the `dist/preview` folder anywhere static. T37 uses the built-in rules, and the campfire explains that contributing is switched off in the preview. The organiser dashboard needs the real server.
+
 ### Turning on Claude for T37 (optional)
 
 Without credentials, T37 uses the rule-based engine in `shared/discovery.js`, and everything still works. To let Claude shape T37's replies, topic suggestions and refinements, give the **server** credentials. Locally, the easiest way is:
