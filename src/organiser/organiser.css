@@ -1,0 +1,48 @@
+/* The organiser view is deliberately plainer than the safari. */
+.org, .org-login { font-family: var(--sans); background: #f7f3ea; min-height: 100vh; color: #222; }
+.org-pad { padding: 1.5rem; }
+.org-muted { color: #6b6259; }
+.org-small { font-size: 0.85rem; }
+.org-error { color: #9a2f1c; background: #fbe4dc; padding: 0.6rem 1rem; margin: 0.6rem 0; }
+.org-login { display: grid; place-items: center; padding: 1rem; }
+.org-card { background: #fff; border: 1px solid #d8cfbf; padding: 1.4rem; border-radius: 6px; }
+.org-login .org-card { width: min(26rem, 100%); display: grid; gap: 0.8rem; }
+.org-login h1 { font-size: 1.5rem; }
+.org-login label { display: grid; gap: 0.3rem; font-weight: 600; }
+.org input, .org select, .org textarea, .org-login input { border: 1px solid #c4b8a4; border-radius: 4px; padding: 0.5rem 0.6rem; background: #fff; background-image: none; line-height: 1.4; }
+.org-btn { display: inline-flex; align-items: center; min-height: 38px; padding: 0.35rem 0.9rem; border: 1px solid #2b2320; border-radius: 4px; background: #fff; cursor: pointer; text-decoration: none; color: inherit; font-weight: 600; }
+.org-btn--primary { background: #b9583a; color: #fff; border-color: #96432a; }
+.org-btn--quiet { border-color: transparent; background: transparent; }
+.org-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; padding: 1rem 1.5rem; border-bottom: 1px solid #d8cfbf; background: #fff; }
+.org-head h1 { font-size: 1.5rem; margin: 0; }
+.org-head__actions { display: flex; gap: 0.5rem; }
+.org-layout { display: grid; grid-template-columns: 260px 1fr; gap: 1.5rem; padding: 1.2rem 1.5rem 3rem; }
+@media (max-width: 860px) { .org-layout { grid-template-columns: 1fr; } }
+.org-side h2 { font-size: 1.05rem; }
+.org-themes { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 2px; }
+.org-themes button { width: 100%; display: flex; justify-content: space-between; gap: 0.5rem; text-align: left; background: none; border: 0; padding: 0.35rem 0.5rem; border-radius: 4px; cursor: pointer; }
+.org-themes button.is-on, .org-themes button:hover { background: #efe5d2; }
+.org-themes span { color: #6b6259; }
+.org-filters { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin-bottom: 1rem; }
+.org-filters input[type="search"] { flex: 1 1 18rem; width: auto; }
+.org-check { display: inline-flex; gap: 0.4rem; align-items: center; cursor: pointer; }
+.org-tabs { display: flex; gap: 0.2rem; margin-left: auto; }
+.org-tabs button { border: 1px solid #c4b8a4; background: #fff; padding: 0.35rem 0.8rem; cursor: pointer; }
+.org-tabs button[aria-selected="true"] { background: #2b2320; color: #fff; }
+.org-sub { display: grid; grid-template-columns: 1fr 230px; gap: 0.5rem 1.5rem; background: #fff; border: 1px solid #d8cfbf; border-left: 4px solid #d8cfbf; padding: 0.9rem 1rem; margin-bottom: 0.6rem; border-radius: 4px; }
+.org-sub.is-short { border-left-color: #b9583a; }
+.org-sub__title { background: none; border: 0; padding: 0; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; text-align: left; cursor: pointer; }
+.org-sub__title:hover { text-decoration: underline; }
+.org-sub__q { margin: 0.2rem 0 0.4rem; }
+.org-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.org-tags span { font-size: 0.78rem; background: #efe5d2; padding: 0.1rem 0.5rem; border-radius: 3px; }
+.org-sub__meta { display: grid; gap: 0.3rem; align-content: start; font-size: 0.92rem; }
+.org-pill { font-weight: 600; }
+.org-pill--yes { color: #2f6b3a; } .org-pill--maybe { color: #8a6a12; } .org-pill--no { color: #6b6259; }
+.org-table { display: flex; align-items: center; gap: 0.4rem; }
+.org-table input { width: 6rem; padding: 0.25rem 0.4rem; }
+.org-sub__more { grid-column: 1 / -1; border-top: 1px solid #eee4d4; padding-top: 0.6rem; }
+.org-sub__more h4 { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: #6b6259; margin: 0.6rem 0 0.2rem; }
+.org-note { display: grid; gap: 0.3rem; margin-top: 0.6rem; font-weight: 600; font-size: 0.9rem; }
+.org-tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+@media (max-width: 640px) { .org-sub { grid-template-columns: 1fr; } }
